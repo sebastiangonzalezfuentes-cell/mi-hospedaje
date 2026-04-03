@@ -1,0 +1,70 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  capacity: number;
+  image: string;
+  amenities: string[];
+  featured?: boolean;
+}
+
+const { id, name, description, price, capacity, image, amenities, featured = false } = Astro.props;
+---
+
+<div class={`card relative ${featured ? 'ring-2 ring-accent' : ''}`}>
+  {featured && (
+    <div class="absolute top-3 left-3 z-10 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">
+      Más popular
+    </div>
+  )}
+
+  <!-- Imagen -->
+  <div class="relative h-52 overflow-hidden bg-gray-200">
+    <img
+      src={image}
+      alt={name}
+      class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Contenido -->
+  <div class="p-5">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-lg font-bold text-primary">{name}</h3>
+      <div class="text-right">
+        <span class="text-xl font-bold text-accent">${price.toLocaleString('es-CL')}</span>
+        <span class="text-gray-400 text-xs block">/ noche</span>
+      </div>
+    </div>
+
+    <p class="text-gray-500 text-sm mb-4 leading-relaxed">{description}</p>
+
+    <!-- Capacidad -->
+    <div class="flex items-center gap-1 text-sm text-gray-600 mb-3">
+      <span>👥</span>
+      <span>{capacity === 1 ? '1 persona' : `Hasta ${capacity} personas`}</span>
+    </div>
+
+    <!-- Amenities -->
+    <ul class="flex flex-wrap gap-2 mb-5">
+      {amenities.map(item => (
+        <li class="bg-green-50 text-primary text-xs px-2 py-1 rounded-full border border-green-100">
+          {item}
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA -->
+    <div class="flex gap-2">
+      <a href={`/habitaciones/${id}`} class="btn-secondary text-sm py-2 px-4 flex-1 text-center">
+        Ver detalles
+      </a>
+      <a href={`/reservar?habitacion=${id}`} class="btn-primary text-sm py-2 px-4 flex-1 text-center">
+        Reservar
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RoomCard from '../components/RoomCard.astro';
+
+const rooms = [
+  {
+    id: 'simple',
+    name: 'Habitación Simple',
+    description: 'Perfecta para viajeros solos. Cama de 1.5 plazas, escritorio de trabajo, closet y baño privado. Ideal para estadías largas por trabajo o estudio.',
+    price: 18000,
+    capacity: 1,
+    image: '/images/habitacion-simple.jpg',
+    amenities: ['WiFi', 'Baño privado', 'Desayuno incluido', 'TV', 'Escritorio'],
+  },
+  {
+    id: 'doble',
+    name: 'Habitación Doble',
+    description: 'Ideal para parejas o amigos. Cama matrimonial cómoda con vista al jardín, baño privado y área de estar. La más solicitada de la casa.',
+    price: 28000,
+    capacity: 2,
+    image: '/images/habitacion-doble.jpg',
+    amenities: ['WiFi', 'Baño privado', 'Desayuno incluido', 'TV', 'Minibar', 'Vista jardín'],
+    featured: true,
+  },
+  {
+    id: 'triple',
+    name: 'Habitación Triple',
+    description: 'Amplia habitación para grupos o familias. Tres camas individuales, espacios de almacenaje y baño privado con bañera.',
+    price: 38000,
+    capacity: 3,
+    image: '/images/habitacion-triple.jpg',
+    amenities: ['WiFi', 'Baño privado', 'Desayuno incluido', 'TV', 'Armario amplio', 'Bañera'],
+  },
+];
+---
+
+<Layout
+  title="Habitaciones"
+  description="Conoce nuestras habitaciones: simple, doble y triple. Todas incluyen desayuno y WiFi."
+>
+  <!-- Banner -->
+  <section class="pt-28 pb-16 bg-gradient-to-br from-primary to-green-700 text-white text-center px-4">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Nuestras habitaciones</h1>
+    <p class="text-green-200 text-lg max-w-xl mx-auto">
+      Comodidad y privacidad en cada rincón. Todas incluyen desayuno casero y WiFi de alta velocidad.
+    </p>
+  </section>
+
+  <!-- Habitaciones -->
+  <section class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {rooms.map(room => (
+        <RoomCard {...room} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Info adicional -->
+  <section class="bg-white py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-2xl font-bold text-primary mb-8">Información importante</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+        {[
+          { title: 'Check-in / Check-out', body: 'Check-in: 14:00 hrs | Check-out: 11:00 hrs. Llegadas tardías coordinadas con anticipación.' },
+          { title: 'Política de cancelación', body: 'Cancelación gratuita hasta 48 hrs antes. Después se cobra 50% del valor de la primera noche.' },
+          { title: 'Qué incluye', body: 'Todas las habitaciones incluyen desayuno casero, WiFi, agua caliente y limpieza diaria.' },
+          { title: 'Pagos aceptados', body: 'Transferencia bancaria, efectivo. No se aceptan tarjetas de crédito por el momento.' },
+        ].map(item => (
+          <div class="bg-cream rounded-xl p-5 border border-gray-100">
+            <h3 class="font-semibold text-primary mb-2">{item.title}</h3>
+            <p class="text-gray-500 text-sm">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

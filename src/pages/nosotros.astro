@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Nosotros"
+  description="Conoce la historia de Casa Hospedaje, una casa familiar con más de 10 años recibiendo viajeros."
+>
+  <section class="pt-28 pb-16 bg-gradient-to-br from-primary to-green-700 text-white text-center px-4">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Nuestra historia</h1>
+    <p class="text-green-200 text-lg max-w-xl mx-auto">
+      Más que un hospedaje, somos una familia que abre las puertas de su hogar.
+    </p>
+  </section>
+
+  <section class="py-20 px-4 max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <!-- Reemplaza con tu foto -->
+        <div class="bg-gradient-to-br from-secondary to-primary rounded-2xl aspect-square flex items-center justify-center text-6xl">
+          🏡
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-primary mb-4">¿Quiénes somos?</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Somos una familia que desde hace más de 10 años recibe viajeros, estudiantes y profesionales
+          que buscan un lugar cómodo, seguro y acogedor para hospedarse.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Nuestra casa es tu casa. Creemos en el trato personalizado, en el desayuno casero y en crear
+          un ambiente donde cada huésped se sienta como en familia.
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+          Ubicados en el corazón de la ciudad, a pasos de universidades, comercio y transporte público,
+          ofrecemos la combinación perfecta entre comodidad y ubicación.
+        </p>
+      </div>
+    </div>
+
+    <!-- Valores -->
+    <div class="mt-20">
+      <h2 class="text-2xl font-bold text-primary text-center mb-10">Nuestros valores</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { icon: '❤️', title: 'Calidez', desc: 'Tratamos a cada huésped como parte de nuestra familia, con atención personalizada.' },
+          { icon: '🛡️', title: 'Seguridad', desc: 'Tu seguridad es nuestra prioridad. Acceso controlado y monitoreo permanente.' },
+          { icon: '✨', title: 'Limpieza', desc: 'Mantención y aseo diario para que siempre encuentres todo impecable.' },
+        ].map(v => (
+          <div class="text-center p-6 bg-white rounded-2xl shadow-sm">
+            <div class="text-4xl mb-3">{v.icon}</div>
+            <h3 class="font-bold text-primary mb-2">{v.title}</h3>
+            <p class="text-gray-500 text-sm">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
